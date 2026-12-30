@@ -4,6 +4,33 @@
     // =========================================================
     const DRINK_OPTIONS = ['Coca-Cola', 'Fanta', 'Sprite', 'Teh Botol Sosro'];
     const CHICKEN_OPTIONS = ['Crispy', 'Spicy'];
+    const DEFAULT_MENU_PHOTOS = {
+      m1: 'images/ayam-crispy.jpg',
+      m2: 'images/ayam-spicy.jpg',
+      m3: 'images/panas-1.jpg',
+      m4: 'images/chicken-burger.jpg',
+      m5: 'images/coca-cola.jpg',
+      m6: 'images/panas-spesial.jpg',
+      m7: 'images/panas-2-rice.jpg',
+      m8: 'images/panas-2-fries.jpg',
+      'ayam crispy': 'images/ayam-crispy.jpg',
+      'ayam spicy': 'images/ayam-spicy.jpg',
+      'panas 1': 'images/panas-1.jpg',
+      'chicken burger': 'images/chicken-burger.jpg',
+      'coca-cola': 'images/coca-cola.jpg',
+      'panas spesial': 'images/panas-spesial.jpg',
+      'panas 2 with rice': 'images/panas-2-rice.jpg',
+      'panas 2 with fries': 'images/panas-2-fries.jpg'
+    };
+
+    function getMenuPhoto(menu) {
+      if (!menu) return null;
+      if (menu.photo) return menu.photo;
+      const byId = menu.id && DEFAULT_MENU_PHOTOS[menu.id];
+      if (byId) return byId;
+      const byName = typeof menu.name === 'string' && DEFAULT_MENU_PHOTOS[menu.name.trim().toLowerCase()];
+      return byName || null;
+    }
 
     const PAGE_ROLE = document.body.dataset.role;
     const ROLE_START_VIEWS = { kasir: 'kasir-pos', dapur: 'dapur-queue', owner: 'owner-menu' };
@@ -50,7 +77,7 @@
           predicates: ['Best Seller', 'Pedas'],
           desc: 'Ayam goreng tepung renyah.',
           posCategory: 'Ayam',
-          photo: null
+          photo: 'images/ayam-crispy.jpg'
         },
         {
           id: 'm2',
@@ -63,7 +90,7 @@
           predicates: ['Pedas'],
           desc: 'Ayam goreng bercita rasa pedas.',
           posCategory: 'Ayam',
-          photo: null
+          photo: 'images/ayam-spicy.jpg'
         },
         {
           id: 'm3',
@@ -76,7 +103,7 @@
           predicates: ['Best Seller'],
           desc: '1 ayam, 1 nasi, 1 minuman',
           posCategory: 'Paket',
-          photo: null,
+          photo: 'images/panas-1.jpg',
           packageComponents: [
             { id: 'c1', label: 'Ayam', mode: 'choice', options: ['Ayam Crispy', 'Ayam Spicy'], qty: 1 },
             { id: 'c2', label: 'Nasi Putih', mode: 'fixed', options: ['Nasi Putih'], qty: 1 },
@@ -94,7 +121,7 @@
           predicates: ['Recommended'],
           desc: 'Burger dengan isian ayam crispy dan saus spesial.',
           posCategory: 'Ayam',
-          photo: null
+          photo: 'images/chicken-burger.jpg'
         },
         {
           id: 'm5',
@@ -107,7 +134,7 @@
           predicates: [],
           desc: 'Minuman soda dingin menyegarkan.',
           posCategory: 'Minuman',
-          photo: null
+          photo: 'images/coca-cola.jpg'
         },
         {
           id: 'm6',
@@ -120,7 +147,7 @@
           predicates: ['Recommended'],
           desc: '2 ayam, nasi, kentang, minuman',
           posCategory: 'Paket',
-          photo: null,
+          photo: 'images/panas-spesial.jpg',
           packageComponents: [
             { id: 'cs1', label: 'Ayam', mode: 'choice', options: ['Ayam Crispy', 'Ayam Spicy'], qty: 2 },
             { id: 'cs2', label: 'Nasi Putih', mode: 'fixed', options: ['Nasi Putih'], qty: 1 },
@@ -139,7 +166,7 @@
           predicates: [],
           desc: '2 ayam, 1 nasi, 1 minuman',
           posCategory: 'Paket',
-          photo: null,
+          photo: 'images/panas-2-rice.jpg',
           packageComponents: [
             { id: 'c2r1', label: 'Ayam', mode: 'choice', options: ['Ayam Crispy', 'Ayam Spicy'], qty: 2 },
             { id: 'c2r2', label: 'Nasi Putih', mode: 'fixed', options: ['Nasi Putih'], qty: 1 },
@@ -157,7 +184,7 @@
           predicates: [],
           desc: '2 ayam, 1 kentang, 1 minuman',
           posCategory: 'Paket',
-          photo: null,
+          photo: 'images/panas-2-fries.jpg',
           packageComponents: [
             { id: 'c2f1', label: 'Ayam', mode: 'choice', options: ['Ayam Crispy', 'Ayam Spicy'], qty: 2 },
             { id: 'c2f2', label: 'Kentang Goreng', mode: 'fixed', options: ['Kentang Goreng'], qty: 1 },
@@ -536,6 +563,7 @@
           && Array.isArray(shared.stocks);
         if (!valid) throw new Error('Format data antar-role tidak valid.');
         SHARED_STATE_FIELDS.forEach(field => { state[field] = shared[field]; });
+        state.menus = state.menus.map(m => (m && !m.photo ? { ...m, photo: getMenuPhoto(m) } : m));
         return true;
       } catch (error) {
         reportSharedStorageError('memuat', error);

@@ -43,10 +43,12 @@
                 <div class="card card-padded" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);">
                   Menu tidak ditemukan untuk pencarian "${escapeHtml(search)}".
                 </div>
-              ` : filtered.map(m => `
+              ` : filtered.map(m => {
+                const photo = getMenuPhoto(m);
+                return `
                 <div class="menu-card">
                   <div class="photo-placeholder">
-                    ${m.photo ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" />` : 'FOTO MENU'}
+                    ${photo ? `<img src="${photo}" alt="${escapeHtml(m.name)}" loading="lazy" />` : 'FOTO MENU'}
                   </div>
                   <div class="menu-card-name">${escapeHtml(m.name)}</div>
                   <div class="menu-card-price">${formatRp(m.price)}</div>
@@ -55,7 +57,8 @@
                     <button class="btn-link" onclick="quickAddMenu('${m.id}')">+ Tambah</button>
                   </div>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
           </div>
 
@@ -165,8 +168,8 @@
                   <h2 style="font-size:22px;font-weight:700;">${escapeHtml(m.name)}</h2>
                   <div class="mono" style="font-size:18px;font-weight:600;color:var(--red-500);">${formatRp(m.price)}</div>
                 </div>
-                <div class="photo-placeholder" style="height:108px;margin-top:14px;">
-                  ${m.photo ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" />` : 'FOTO PAKET'}
+                <div class="photo-placeholder" style="height:168px;margin-top:14px;">
+                  ${getMenuPhoto(m) ? `<img src="${getMenuPhoto(m)}" alt="${escapeHtml(m.name)}" />` : 'FOTO PAKET'}
                 </div>
                 <div style="margin-top:12px;">
                   <div class="field-label" style="margin-bottom:2px;">Isi Paket</div>
@@ -222,8 +225,8 @@
                 <h2 style="font-size:22px;font-weight:700;">${escapeHtml(m.name)}</h2>
                 <div class="mono" style="font-size:18px;font-weight:600;color:var(--red-500);">${formatRp(m.price)}</div>
               </div>
-              <div class="photo-placeholder" style="height:120px;margin-top:14px;">
-                ${m.photo ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" />` : 'FOTO MENU'}
+              <div class="photo-placeholder" style="height:168px;margin-top:14px;">
+                ${getMenuPhoto(m) ? `<img src="${getMenuPhoto(m)}" alt="${escapeHtml(m.name)}" />` : 'FOTO MENU'}
               </div>
               <div style="margin-top:14px;">
                 <div class="field-label" style="margin-bottom:4px;">Deskripsi</div>
@@ -259,7 +262,9 @@
                 <h2 style="font-size:22px;font-weight:700;">${escapeHtml(item.name)}</h2>
                 <div class="mono" style="font-size:18px;font-weight:600;color:var(--red-500);">${formatRp(item.price)}</div>
               </div>
-              <div class="photo-placeholder" style="height:96px;margin-top:14px;">FOTO PAKET</div>
+              <div class="photo-placeholder" style="height:148px;margin-top:14px;">
+                ${getMenuPhoto(m) ? `<img src="${getMenuPhoto(m)}" alt="${escapeHtml(item.name)}" />` : 'FOTO PAKET'}
+              </div>
               <div style="margin-top:12px;">
                 <div class="field-label" style="margin-bottom:2px;">Isi Paket</div>
                 <div style="font-size:13.5px;color:var(--text-secondary);">${escapeHtml(m?.desc || '1 × Ayam / 1 × Nasi Putih / 1 × Minuman')}</div>

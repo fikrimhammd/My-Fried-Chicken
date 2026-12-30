@@ -422,7 +422,17 @@
       overflow: hidden;
     }
 
+    .menu-card .photo-placeholder {
+      height: 118px;
+    }
+
+    .photo-placeholder:has(img) {
+      background: #FAF7F2;
+      border-color: var(--border-subtle);
+    }
+
     .photo-placeholder img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
